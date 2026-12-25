@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061018">
+  <meta name="description" content="AI for physics study：把物理仿真、电子课本和知识图谱装进浏览器的学习资源导航。">
+  <title>AI for physics study · 让物理学习更加生动有趣</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="fieldCanvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="ambient ambient--three" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="AI for physics study 首页">
+      <span class="brand__mark" aria-hidden="true">A<span>/</span>P</span>
+      <span class="brand__text">
+        <strong>AI for physics study</strong>
+        <small>学习资源导航</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#resources">资源总览</a>
+      <a href="#sim">仿真</a>
+      <a href="#books">电子书</a>
+      <a href="#learn">学习网站</a>
+    </nav>
+
+    <a class="header-cta" href="textbooks.html">
+      <span>电子课本</span>
+      <span class="header-cta__count">9</span>
+    </a>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            AI × PHYSICS <span class="eyebrow__line" aria-hidden="true"></span> 学习资源导航
+          </p>
+
+          <h1 class="hero__title" id="hero-title" aria-label="AI for physics study">
+            <span class="hero__title-top">AI for</span>
+            <span class="hero__title-main"><em>physics</em> study</span>
+          </h1>
+
+          <p class="hero__subtitle">让物理学习更加生动有趣</p>
+          <p class="hero__lede">
+            把公式变成可观察的现象，把抽象的概念放进可以拖动、点击、探索的浏览器里。
+            这里收集了七个入口，等你从一个问题出发，走到更远的地方。
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#resources">
+              <span>开始探索</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12m0 0 4.5-4.5M10 15.5 5.5 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="textbooks.html">
+              <span>打开电子课本</span>
+              <span class="btn__badge">9 册</span>
+            </a>
+          </div>
+
+          <dl class="hero__stats" aria-label="资源概览">
+            <div>
+              <dt>07</dt>
+              <dd>个精选入口</dd>
+            </div>
+            <div>
+              <dt>03</dt>
+              <dd>类学习路径</dd>
+            </div>
+            <div>
+              <dt>09</dt>
+              <dd>册人教课本</dd>
+            </div>
+            <div>
+              <dt>01</dt>
+              <dd>条探索主线</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="orb" id="heroOrb">
+            <span class="orb__halo"></span>
+            <span class="orb__core"></span>
+            <span class="orbit orbit--one"><i class="electron"></i></span>
+            <span class="orbit orbit--two"><i class="electron"></i></span>
+            <span class="orbit orbit--three"><i class="electron"></i></span>
+            <span class="orbit orbit--four"><i class="electron"></i></span>
+            <span class="orb__tick orb__tick--one"></span>
+            <span class="orb__tick orb__tick--two"></span>
+            <span class="orb__tick orb__tick--three"></span>
+            <span class="orb__tick orb__tick--four"></span>
+            <span class="formula formula--one">F = ma</span>
+            <span class="formula formula--two">E = mc²</span>
+            <span class="formula formula--three">∇ × E = −∂B/∂t</span>
+            <span class="formula formula--four">iℏ ∂ψ/∂t</span>
+            <svg class="orb__wave" viewBox="0 0 520 180" preserveAspectRatio="none">
+              <path d="M0 102 C58 32 108 32 166 102 S270 172 338 102 S448 32 520 96" fill="none" stroke="url(#waveGradient)" stroke-width="1.4" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="waveGradient" x1="0" x2="1">
+                  <stop offset="0" stop-color="#7ff5df" stop-opacity="0"/>
+                  <stop offset=".35" stop-color="#7ff5df" stop-opacity=".55"/>
+                  <stop offset=".7" stop-color="#8fcfff" stop-opacity=".45"/>
+                  <stop offset="1" stop-color="#ffd18b" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#resources" aria-label="向下浏览资源">
+        <span class="scroll-cue__label">SCROLL TO EXPLORE</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============================== INTRO / TOOLBAR ============================== -->
+    <section class="section section--intro" id="resources" aria-labelledby="index-title">
+      <div class="section__head" data-reveal>
+        <div>
+          <p class="kicker">EXPLORATION INDEX</p>
+          <h2 id="index-title">把物理装进浏览器</h2>
+          <p class="section__lead">
+            先用仿真看见现象，再用图谱和课本建立结构，最后回到实验与目标。
+            选一个入口，让好奇心带你往下走。
+          </p>
+        </div>
+        <div class="section__aside" aria-hidden="true">
+          <span>07</span>
+          <small>个精选入口</small>
+        </div>
+      </div>
+
+      <div class="toolbar" data-reveal>
+        <label class="search-box" for="searchInput">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索网站、主题或关键词" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+
+        <div class="filter-group" role="group" aria-label="按类别筛选资源">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter" type="button" data-filter="sim" aria-pressed="false">仿真模拟</button>
+          <button class="filter" type="button" data-filter="books" aria-pressed="false">电子书与图谱</button>
+          <button class="filter" type="button" data-filter="learn" aria-pressed="false">学习网站</button>
+        </div>
+
+        <span class="result-count" id="resultCount" aria-live="polite">7 个入口</span>
+      </div>
+    </section>
+
+    <!-- ============================== CATALOG ============================== -->
+    <div class="catalog" id="catalog"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <span class="empty-state__mark" aria-hidden="true">∅</span>
+      <h3>没有找到这条物理路径</h3>
+      <p>换一个关键词，或者回到“全部”看看。</p>
+      <button class="btn btn--primary" type="button" id="resetFilters">重置筛选</button>
+    </div>
+
+    <!-- ============================== CLOSING NOTE ============================== -->
+    <section class="section section--note" aria-label="学习提示">
+      <div class="note-card" data-reveal>
+        <div class="note-card__mark" aria-hidden="true">“</div>
+        <div>
+          <p class="kicker">A SMALL REMINDER</p>
+          <h2>先看见，再理解。</h2>
+          <p>
+            物理不是一组需要背诵的结论。拖动一个滑块，改变一个条件，观察一次变化——
+            当你知道“为什么会这样”，公式才会变成你自己的语言。
+          </p>
+        </div>
+        <div class="note-card__orbit" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-brand">
+        <span class="brand__mark" aria-hidden="true">A<span>/</span>P</span>
+        <div>
+          <strong>AI for physics study</strong>
+          <p>让物理学习更加生动有趣</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#resources">资源总览</a>
+        <a href="textbooks.html">电子课本</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <p class="footer-note">
+        本站为学习资源导航，点击“跳转网页”会打开对应网站；电子课本保存在本站文件夹内，可离线打开。
+      </p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m0 0L4.8 9.2M10 4l5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 20 20"><path d="m4.5 10.2 3.4 3.4 7.6-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span id="toastMessage">网址已复制</span>
+  </div>
+
+  <noscript>
+    <div class="noscript">请启用浏览器 JavaScript，以查看资源列表与交互效果。</div>
+  </noscript>
+
+  <script src="data.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

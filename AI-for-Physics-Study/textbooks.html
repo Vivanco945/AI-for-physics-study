@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061018">
+  <meta name="description" content="AI for physics study 电子课本书架：人教版初中与高中物理共 9 册 PDF。">
+  <title>电子课本 · AI for physics study</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="books.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="fieldCanvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="ambient ambient--three" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="AI for physics study 首页">
+      <span class="brand__mark" aria-hidden="true">A<span>/</span>P</span>
+      <span class="brand__text">
+        <strong>AI for physics study</strong>
+        <small>学习资源导航</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="index.html#resources">资源总览</a>
+      <a href="index.html#sim">仿真</a>
+      <a class="is-current" href="textbooks.html" aria-current="page">电子课本</a>
+      <a href="index.html#learn">学习网站</a>
+    </nav>
+
+    <a class="header-cta" href="index.html">
+      <span>返回首页</span>
+      <span class="header-cta__count" aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="top">
+    <!-- ============================== LIBRARY HERO ============================== -->
+    <section class="library-hero" aria-labelledby="library-title">
+      <div class="library-hero__copy">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">电子课本</span>
+        </nav>
+
+        <p class="eyebrow library-hero__eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          LOCAL LIBRARY <span class="eyebrow__line" aria-hidden="true"></span> 人教版物理
+        </p>
+
+        <h1 class="library-hero__title" id="library-title">
+          把课本<br>
+          <em>放在手边</em>
+        </h1>
+
+        <p class="library-hero__subtitle">九册电子课本，一条从初中到高中的物理路径</p>
+        <p class="library-hero__lede">
+          不用安装阅读器，也不用把文件拖来拖去。每一册都保存在这个文件夹里，
+          点开就能读；读到哪一个概念，就回到仿真里看一看。
+        </p>
+
+        <dl class="library-stats" aria-label="电子课本概览">
+          <div>
+            <dt>03</dt>
+            <dd>册初中课本</dd>
+          </div>
+          <div>
+            <dt>06</dt>
+            <dd>册高中课本</dd>
+          </div>
+          <div>
+            <dt>09</dt>
+            <dd>册完整 PDF</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="library-hero__visual" aria-hidden="true">
+        <div class="shelf-sculpture">
+          <span class="shelf-sculpture__glow"></span>
+          <span class="stack-orbit stack-orbit--one"></span>
+          <span class="stack-orbit stack-orbit--two"></span>
+
+          <div class="stack-book stack-book--back">
+            <span class="stack-book__brand">人教版</span>
+            <span class="stack-book__subject">物理</span>
+            <span class="stack-book__label">选择性必修</span>
+          </div>
+          <div class="stack-book stack-book--mid">
+            <span class="stack-book__brand">人教版</span>
+            <span class="stack-book__subject">物理</span>
+            <span class="stack-book__label">必修</span>
+          </div>
+          <div class="stack-book stack-book--front">
+            <span class="stack-book__brand">人教版</span>
+            <span class="stack-book__subject">物理</span>
+            <span class="stack-book__label">八年级</span>
+            <span class="stack-book__small">上册</span>
+          </div>
+
+          <span class="shelf-sculpture__caption">9 VOLUMES / PEP · PHYSICS</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#library">
+        <span class="scroll-cue__label">SCROLL TO THE SHELF</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============================== SHELF ============================== -->
+    <section class="library-section" id="library" aria-labelledby="library-index-title">
+      <div class="library-section__head" data-reveal>
+        <div>
+          <p class="kicker">THE SHELF</p>
+          <h2 id="library-index-title">九册，一条完整的物理路径</h2>
+          <p class="library-section__lead">
+            初中打底，高中展开。可以顺着年级读，也可以按“力学、电磁学、热学”寻找一个主题，
+            把不同册里的同一件事放在一起看。
+          </p>
+        </div>
+        <div class="library-section__aside" aria-hidden="true">
+          <span>09</span>
+          <small>册 · PDF</small>
+        </div>
+      </div>
+
+      <div class="toolbar library-toolbar" data-reveal>
+        <label class="search-box" for="bookSearch">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="bookSearch" type="search" placeholder="搜索年级、主题或关键词" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+
+        <div class="filter-group" role="group" aria-label="按学习阶段筛选课本">
+          <button class="filter is-active" type="button" data-book-filter="all" aria-pressed="true">全部</button>
+          <button class="filter" type="button" data-book-filter="junior" aria-pressed="false">初中</button>
+          <button class="filter" type="button" data-book-filter="senior" aria-pressed="false">高中</button>
+        </div>
+
+        <span class="result-count" id="bookCount" aria-live="polite">9 册</span>
+      </div>
+
+      <div class="book-shelves" id="bookShelves"></div>
+
+      <div class="book-empty" id="bookEmpty" hidden>
+        <span class="book-empty__mark" aria-hidden="true">∅</span>
+        <h3>没有找到这一册</h3>
+        <p>换一个年级、主题或关键词，或者回到“全部”看看。</p>
+        <button class="btn btn--primary" type="button" id="resetBookFilters">重置筛选</button>
+      </div>
+    </section>
+
+    <!-- ============================== READING NOTE ============================== -->
+    <section class="library-note" aria-label="阅读提示">
+      <div class="reading-tip" data-reveal>
+        <div class="reading-tip__mark" aria-hidden="true">PDF</div>
+        <div class="reading-tip__copy">
+          <p class="kicker">HOW TO READ</p>
+          <h2>打开，就可以读。</h2>
+          <p>
+            电子课本保存在 <code>assets/textbooks/</code> 目录中。点击封面、标题或“打开 PDF”都会在新标签页中打开；
+            浏览器自带的缩放、搜索和书签功能都可以直接使用。
+          </p>
+        </div>
+        <div class="reading-tip__steps" aria-label="阅读步骤">
+          <span><b>01</b> 选一册</span>
+          <span><b>02</b> 新标签页打开</span>
+          <span><b>03</b> 回到仿真验证</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-brand">
+        <span class="brand__mark" aria-hidden="true">A<span>/</span>P</span>
+        <div>
+          <strong>AI for physics study</strong>
+          <p>让物理学习更加生动有趣</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#resources">资源总览</a>
+        <a href="index.html">返回首页</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <p class="footer-note">
+        本站为学习资源导航，电子课本保存在本站文件夹内，可离线打开。课本版权归人民教育出版社所有，仅作个人学习使用。
+      </p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m0 0L4.8 9.2M10 4l5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <noscript>
+    <div class="noscript">请启用浏览器 JavaScript，以查看电子课本书架。</div>
+  </noscript>
+
+  <script src="core.js" defer></script>
+  <script src="books.js" defer></script>
+</body>
+</html>
